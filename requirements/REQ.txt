@@ -1,0 +1,15 @@
+1-Hardware Requirements ()
+
+ • Microcontroller: 8051-based microcontroller (e.g., AT89C51 or AT89S52).
+ • Stepper Motors: 2x Stepper motors (for X and Y axes).
+ • Servo Motor: 1x Servo motor (for Z-axis/Pen lifting mechanism).
+ • Motor Drivers: Drivers like ULN2003 or L298N (to bridge the current gap between the 8051 and the motors).
+ • Power Supply: 12V/5V regulated power supply (to power motors and the 8051 independently).
+ • Communication: Serial communication interface (USB-to-TTL module like CH340 or FT232 to connect 8051 with PC).
+ • Mechanism: CNC frame (custom-built or 3D printed parts for moving the pen/paper).
+
+2-for simulation in pc
+  • Step 1: The Python script parses the design files and initiates a Serial connection.
+  • Step 2: Commands are sent over UART. The microcontroller acknowledges each successful movement with an OK signal, ensuring      synchronization between the host and the hardware.
+  • Step 3: The 8051 processes the coordinates, calculates the required motor steps, and executes the physical movement.
+  • Step 4: The Python simulation updates the digital canvas in real-time, matching the machine's physical state.
